@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  -webkit-font-smoothing: antialiased;
+}
+
+.script-bn { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
+.script-hi { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+.script-ta { font-family: 'Noto Sans Tamil', 'Inter', sans-serif; }
+.script-te { font-family: 'Noto Sans Telugu', 'Inter', sans-serif; }
+.script-kn { font-family: 'Noto Sans Kannada', 'Inter', sans-serif; }
+.script-ml { font-family: 'Noto Sans Malayalam', 'Inter', sans-serif; }
+.script-mr { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+.script-gu { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; }
+.script-pa { font-family: 'Noto Sans Gurmukhi', 'Inter', sans-serif; }
+.script-or { font-family: 'Noto Sans Oriya', 'Inter', sans-serif; }
+.script-as { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
+.script-ur { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 dark:bg-slate-700 rounded-full; }

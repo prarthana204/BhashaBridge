@@ -1,0 +1,208 @@
+import type { DestinationLanguage } from '../types';
+
+// Hindi survival content for Delhi. Native-language translations provided for
+// English (en) and Bengali (bn) as representative examples; the UI falls back
+// to English when a translation is missing.
+
+export const delhiContent: DestinationLanguage = {
+  code: 'hi',
+  scriptClass: 'script-hi',
+  speechLang: 'hi-IN',
+  emergency: [
+    { english: 'I need help.', native: 'मुझे मदद चाहिए।', roman: 'Mujhe madad chahiye.' },
+    { english: 'Call the police.', native: 'पुलिस को बुलाओ।', roman: 'Police ko bulao.' },
+    { english: 'I need a doctor.', native: 'मुझे डॉक्टर चाहिए।', roman: 'Mujhe doctor chahiye.' },
+    { english: 'I am lost.', native: 'मैं रास्ता भटक गया हूँ।', roman: 'Main raasta bhatak gaya hoon.' },
+    { english: 'Where is the hospital?', native: 'अस्पताल कहाँ है?', roman: 'Aspataal kahaan hai?' },
+    { english: 'Please help me.', native: 'कृपया मेरी मदद करें।', roman: 'Kripya meri madad karein.' },
+    { english: "I don't understand.", native: 'मुझे समझ नहीं आ रहा।', roman: 'Mujhe samajh nahin aa raha.' },
+    { english: 'Please speak slowly.', native: 'कृपया धीरे बोलिए।', roman: 'Kripya dheere boliye.' },
+    { english: 'Call an ambulance.', native: 'एम्बुलेंस बुलाओ।', roman: 'Ambulance bulao.' },
+    { english: 'It is an emergency.', native: 'यह आपातकाल है।', roman: 'Yeh aapatkaal hai.' },
+  ],
+  modules: [
+    {
+      id: 'greetings',
+      name: 'Greetings',
+      icon: '🙏',
+      blurb: 'Break the ice and be polite from the first word.',
+      conversations: [
+        {
+          id: 'greet-1',
+          title: 'Meeting someone',
+          scenario: 'You meet a shopkeeper for the first time.',
+          lines: [
+            { speaker: 'You', native: 'नमस्ते!', roman: 'Namaste!', english: 'Hello!',
+              translations: { en: 'Hello!', bn: 'নমস্কার!' } },
+            { speaker: 'Local', native: 'नमस्ते, कैसे हैं आप?', roman: 'Namaste, kaise hain aap?', english: 'Hello, how are you?',
+              translations: { en: 'Hello, how are you?', bn: 'নমস্কার, আপনি কেমন আছেন?' } },
+            { speaker: 'You', native: 'मैं ठीक हूँ, धन्यवाद।', roman: 'Main theek hoon, dhanyavaad.', english: 'I am fine, thank you.',
+              translations: { en: 'I am fine, thank you.', bn: 'আমি ভালো আছি, ধন্যবাদ।' } },
+          ],
+          words: [
+            { word: 'नमस्ते', roman: 'namaste', meaning: 'hello / greetings' },
+            { word: 'कैसे', roman: 'kaise', meaning: 'how' },
+            { word: 'आप', roman: 'aap', meaning: 'you (polite)' },
+            { word: 'ठीक', roman: 'theek', meaning: 'fine / okay' },
+            { word: 'धन्यवाद', roman: 'dhanyavaad', meaning: 'thank you' },
+          ],
+          explanation: '"Namaste" works any time of day for hello and goodbye. "Aap" is the respectful "you" — always safe with strangers and elders.',
+          culturalNote: 'A slight bow with folded hands while saying Namaste is warmly received and shows respect.',
+          practice: [
+            { id: 'g1q1', type: 'mcq', prompt: 'How do you say "thank you"?', options: ['Namaste', 'Dhanyavaad', 'Kaise', 'Theek'], answer: 'Dhanyavaad' },
+            { id: 'g1q2', type: 'fill-blank', prompt: 'Fill the blank: "Main ____ hoon" (I am fine)', answer: 'theek' },
+            { id: 'g1q3', type: 'listening', prompt: 'Type what you hear (Roman is fine).', answer: 'namaste', audioText: 'नमस्ते' },
+            { id: 'g1q4', type: 'arrange', prompt: 'Arrange to mean "I am fine, thank you."', options: ['Main', 'theek', 'hoon', 'dhanyavaad'], answer: 'Main theek hoon dhanyavaad' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'auto',
+      name: 'Auto Rickshaw',
+      icon: '🛺',
+      blurb: 'Get where you need to go without overpaying.',
+      conversations: [
+        {
+          id: 'auto-1',
+          title: 'Hailing an auto',
+          scenario: 'You want to go to the railway station and agree a fair price.',
+          lines: [
+            { speaker: 'You', native: 'भैया, रेलवे स्टेशन चलोगे?', roman: 'Bhaiya, railway station chaloge?', english: 'Brother, will you go to the railway station?',
+              translations: { en: 'Brother, will you go to the railway station?', bn: 'দাদা, রেল স্টেশন যাবেন?' } },
+            { speaker: 'Auto Driver', native: 'हाँ, दो सौ रुपये।', roman: 'Haan, do sau rupaye.', english: 'Yes, two hundred rupees.',
+              translations: { en: 'Yes, two hundred rupees.', bn: 'হ্যাঁ, দুশো টাকা।' } },
+            { speaker: 'You', native: 'बहुत ज़्यादा है। मीटर से चलिए।', roman: 'Bahut zyaada hai. Meter se chaliye.', english: 'That is too much. Please go by the meter.',
+              translations: { en: 'That is too much. Please go by the meter.', bn: 'অনেক বেশি। মিটারে চলুন।' } },
+            { speaker: 'Auto Driver', native: 'ठीक है, बैठिए।', roman: 'Theek hai, baithiye.', english: 'Okay, please sit.',
+              translations: { en: 'Okay, please sit.', bn: 'ঠিক আছে, বসুন।' } },
+          ],
+          words: [
+            { word: 'भैया', roman: 'bhaiya', meaning: 'brother (friendly address)' },
+            { word: 'चलोगे', roman: 'chaloge', meaning: 'will you go' },
+            { word: 'रुपये', roman: 'rupaye', meaning: 'rupees' },
+            { word: 'ज़्यादा', roman: 'zyaada', meaning: 'too much / more' },
+            { word: 'मीटर', roman: 'meter', meaning: 'meter' },
+            { word: 'बैठिए', roman: 'baithiye', meaning: 'please sit' },
+          ],
+          explanation: 'Calling the driver "bhaiya" is friendly and normal. "Meter se chaliye" politely insists on the meter — your best defence against overcharging.',
+          culturalNote: 'Fixing the price before you sit down is completely standard and expected — nobody is offended by bargaining.',
+          practice: [
+            { id: 'a1q1', type: 'mcq', prompt: 'What does "bahut zyaada" mean?', options: ['Very good', 'Too much', 'Too far', 'Very fast'], answer: 'Too much' },
+            { id: 'a1q2', type: 'fill-blank', prompt: 'Fill: "____ se chaliye" (go by the meter)', answer: 'meter' },
+            { id: 'a1q3', type: 'mcq', prompt: 'How do you address the driver in a friendly way?', options: ['Sahib', 'Bhaiya', 'Doctor', 'Guru'], answer: 'Bhaiya' },
+            { id: 'a1q4', type: 'typing', prompt: 'Type "Okay, please sit." in Roman Hindi.', answer: 'theek hai baithiye', audioText: 'ठीक है, बैठिए।' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'restaurant',
+      name: 'Restaurant',
+      icon: '🍽️',
+      blurb: 'Order food and pay with confidence.',
+      conversations: [
+        {
+          id: 'rest-1',
+          title: 'Ordering a meal',
+          scenario: 'You sit down at a local dhaba and order.',
+          lines: [
+            { speaker: 'You', native: 'एक प्लेट दाल और दो रोटी दीजिए।', roman: 'Ek plate daal aur do roti dijiye.', english: 'Please give one plate of dal and two rotis.',
+              translations: { en: 'Please give one plate of dal and two rotis.', bn: 'এক প্লেট ডাল আর দুটো রুটি দিন।' } },
+            { speaker: 'Waiter', native: 'कुछ पीने के लिए?', roman: 'Kuchh peene ke liye?', english: 'Anything to drink?',
+              translations: { en: 'Anything to drink?', bn: 'কিছু পান করবেন?' } },
+            { speaker: 'You', native: 'बस पानी। ज़्यादा तीखा मत बनाइए।', roman: 'Bas paani. Zyaada teekha mat banaiye.', english: 'Just water. Please don’t make it too spicy.',
+              translations: { en: 'Just water. Please do not make it too spicy.', bn: 'শুধু জল। বেশি ঝাল করবেন না।' } },
+            { speaker: 'Waiter', native: 'जी, अभी लाया।', roman: 'Ji, abhi laaya.', english: 'Sure, bringing it right away.',
+              translations: { en: 'Sure, bringing it right away.', bn: 'জি, এখনই আনছি।' } },
+          ],
+          words: [
+            { word: 'प्लेट', roman: 'plate', meaning: 'plate' },
+            { word: 'दीजिए', roman: 'dijiye', meaning: 'please give' },
+            { word: 'पानी', roman: 'paani', meaning: 'water' },
+            { word: 'तीखा', roman: 'teekha', meaning: 'spicy' },
+            { word: 'मत', roman: 'mat', meaning: "don't (with a request)" },
+          ],
+          explanation: '"Dijiye" is the polite way to ask for something. "Zyaada teekha mat banaiye" is a lifesaver if you can’t handle heat.',
+          practice: [
+            { id: 'r1q1', type: 'mcq', prompt: 'What is "paani"?', options: ['Bread', 'Water', 'Spicy', 'Plate'], answer: 'Water' },
+            { id: 'r1q2', type: 'fill-blank', prompt: 'Fill: "Zyaada ____ mat banaiye" (not too spicy)', answer: 'teekha' },
+            { id: 'r1q3', type: 'arrange', prompt: 'Arrange: "Please give two rotis."', options: ['Do', 'roti', 'dijiye'], answer: 'Do roti dijiye' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'directions',
+      name: 'Directions',
+      icon: '🧭',
+      blurb: 'Ask the way and understand the answer.',
+      conversations: [
+        {
+          id: 'dir-1',
+          title: 'Asking the way',
+          scenario: 'You are looking for the metro station.',
+          lines: [
+            { speaker: 'You', native: 'माफ़ कीजिए, मेट्रो स्टेशन कहाँ है?', roman: 'Maaf kijiye, metro station kahaan hai?', english: 'Excuse me, where is the metro station?',
+              translations: { en: 'Excuse me, where is the metro station?', bn: 'মাফ করবেন, মেট্রো স্টেশন কোথায়?' } },
+            { speaker: 'Local', native: 'सीधे जाइए, फिर दाएँ मुड़िए।', roman: 'Seedhe jaaiye, phir daaye mudiye.', english: 'Go straight, then turn right.',
+              translations: { en: 'Go straight, then turn right.', bn: 'সোজা যান, তারপর ডানদিকে ঘুরুন।' } },
+            { speaker: 'You', native: 'यहाँ से कितनी दूर है?', roman: 'Yahaan se kitni door hai?', english: 'How far is it from here?',
+              translations: { en: 'How far is it from here?', bn: 'এখান থেকে কতদূর?' } },
+            { speaker: 'Local', native: 'बस पाँच मिनट।', roman: 'Bas paanch minute.', english: 'Just five minutes.',
+              translations: { en: 'Just five minutes.', bn: 'মাত্র পাঁচ মিনিট।' } },
+          ],
+          words: [
+            { word: 'कहाँ', roman: 'kahaan', meaning: 'where' },
+            { word: 'सीधे', roman: 'seedhe', meaning: 'straight' },
+            { word: 'दाएँ', roman: 'daaye', meaning: 'right (direction)' },
+            { word: 'बाएँ', roman: 'baaye', meaning: 'left (direction)' },
+            { word: 'दूर', roman: 'door', meaning: 'far' },
+          ],
+          explanation: 'Start with "Maaf kijiye" (excuse me) to get attention politely. Learn seedhe / daaye / baaye — straight / right / left — and you can follow most directions.',
+          practice: [
+            { id: 'd1q1', type: 'mcq', prompt: 'What does "daaye" mean?', options: ['Left', 'Right', 'Straight', 'Back'], answer: 'Right' },
+            { id: 'd1q2', type: 'mcq', prompt: '"Kitni door hai?" asks…', options: ['What time?', 'How far?', 'How much?', 'Which way?'], answer: 'How far?' },
+            { id: 'd1q3', type: 'fill-blank', prompt: 'Fill: "____ jaaiye" (go straight)', answer: 'seedhe' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'shopping',
+      name: 'Shopping & Market',
+      icon: '🛍️',
+      blurb: 'Bargain in the bazaar like a local.',
+      conversations: [
+        {
+          id: 'shop-1',
+          title: 'Bargaining',
+          scenario: 'You like a shawl in the market.',
+          lines: [
+            { speaker: 'You', native: 'यह कितने का है?', roman: 'Yeh kitne ka hai?', english: 'How much is this?',
+              translations: { en: 'How much is this?', bn: 'এটা কত?' } },
+            { speaker: 'Seller', native: 'आठ सौ रुपये।', roman: 'Aath sau rupaye.', english: 'Eight hundred rupees.',
+              translations: { en: 'Eight hundred rupees.', bn: 'আটশো টাকা।' } },
+            { speaker: 'You', native: 'कुछ कम कीजिए। पाँच सौ में दीजिए।', roman: 'Kuchh kam kijiye. Paanch sau mein dijiye.', english: 'Please lower it. Give it for five hundred.',
+              translations: { en: 'Please lower it a little. Give it for five hundred.', bn: 'একটু কমান। পাঁচশো টাকায় দিন।' } },
+            { speaker: 'Seller', native: 'छह सौ, आख़िरी दाम।', roman: 'Chhah sau, aakhiri daam.', english: 'Six hundred, final price.',
+              translations: { en: 'Six hundred, final price.', bn: 'ছশো, শেষ দাম।' } },
+          ],
+          words: [
+            { word: 'कितने', roman: 'kitne', meaning: 'how much / how many' },
+            { word: 'कम', roman: 'kam', meaning: 'less / lower' },
+            { word: 'दाम', roman: 'daam', meaning: 'price' },
+            { word: 'आख़िरी', roman: 'aakhiri', meaning: 'final / last' },
+          ],
+          explanation: '"Yeh kitne ka hai?" is your all-purpose price question. "Kuchh kam kijiye" (make it a bit less) opens a friendly negotiation.',
+          culturalNote: 'In markets, quoting roughly half and settling in the middle is the normal rhythm. In fixed-price shops (malls), don’t bargain.',
+          practice: [
+            { id: 's1q1', type: 'mcq', prompt: '"Yeh kitne ka hai?" means…', options: ['Where is this?', 'How much is this?', 'Is this new?', 'What is this?'], answer: 'How much is this?' },
+            { id: 's1q2', type: 'fill-blank', prompt: 'Fill: "Kuchh ____ kijiye" (please lower it)', answer: 'kam' },
+            { id: 's1q3', type: 'typing', prompt: 'Type "How much is this?" in Roman Hindi.', answer: 'yeh kitne ka hai', audioText: 'यह कितने का है?' },
+          ],
+        },
+      ],
+    },
+  ],
+};

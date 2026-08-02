@@ -1,0 +1,212 @@
+import type { DestinationLanguage } from '../types';
+
+// Hindi survival content for Uttar Pradesh. Native-language translations
+// provided for English (en) and Bengali (bn); the UI falls back to English when
+// a translation is missing. Scenarios are kept distinct from the Delhi and
+// Rajasthan Hindi content.
+
+export const uttarPradeshContent: DestinationLanguage = {
+  code: 'hi',
+  scriptClass: 'script-hi',
+  speechLang: 'hi-IN',
+  emergency: [
+    { english: 'I need help.', native: 'मुझे मदद चाहिए।', roman: 'Mujhe madad chahiye.' },
+    { english: 'Call the police.', native: 'पुलिस को बुलाओ।', roman: 'Police ko bulao.' },
+    { english: 'I need a doctor.', native: 'मुझे डॉक्टर चाहिए।', roman: 'Mujhe doctor chahiye.' },
+    { english: 'I am lost.', native: 'मैं रास्ता भटक गया हूँ।', roman: 'Main raasta bhatak gaya hoon.' },
+    { english: 'Where is the hospital?', native: 'अस्पताल कहाँ है?', roman: 'Aspataal kahaan hai?' },
+    { english: 'Please help me.', native: 'कृपया मेरी मदद करें।', roman: 'Kripya meri madad karein.' },
+    { english: "I don't understand.", native: 'मुझे समझ नहीं आ रहा।', roman: 'Mujhe samajh nahin aa raha.' },
+    { english: 'Please speak slowly.', native: 'कृपया धीरे बोलिए।', roman: 'Kripya dheere boliye.' },
+    { english: 'Call an ambulance.', native: 'एम्बुलेंस बुलाओ।', roman: 'Ambulance bulao.' },
+    { english: 'It is an emergency.', native: 'यह आपातकाल है।', roman: 'Yeh aapatkaal hai.' },
+  ],
+  modules: [
+    {
+      id: 'greetings',
+      name: 'Greetings',
+      icon: '🙏',
+      blurb: 'Exchange a courteous UP-style greeting.',
+      conversations: [
+        {
+          id: 'greet-1',
+          title: 'Greeting a guide',
+          scenario: 'A local guide offers to show you the ghats at sunrise.',
+          lines: [
+            { speaker: 'You', native: 'प्रणाम! आप गाइड हैं?', roman: 'Pranaam! Aap guide hain?', english: 'Greetings! Are you a guide?',
+              translations: { en: 'Greetings! Are you a guide?', bn: 'প্রণাম! আপনি কি গাইড?' } },
+            { speaker: 'Local', native: 'जी हाँ, आपका स्वागत है। कहाँ से आए हैं?', roman: 'Ji haan, aapka swaagat hai. Kahaan se aaye hain?', english: 'Yes, welcome. Where have you come from?',
+              translations: { en: 'Yes, welcome. Where have you come from?', bn: 'জি হ্যাঁ, স্বাগতম। কোথা থেকে এসেছেন?' } },
+            { speaker: 'You', native: 'बहुत दूर से। मिलकर अच्छा लगा।', roman: 'Bahut door se. Milkar achha laga.', english: 'From very far. Nice to meet you.',
+              translations: { en: 'From very far. Nice to meet you.', bn: 'অনেক দূর থেকে। আপনার সাথে দেখা করে ভালো লাগল।' } },
+          ],
+          words: [
+            { word: 'प्रणाम', roman: 'pranaam', meaning: 'respectful greeting' },
+            { word: 'स्वागत', roman: 'swaagat', meaning: 'welcome' },
+            { word: 'कहाँ से', roman: 'kahaan se', meaning: 'from where' },
+            { word: 'मिलकर', roman: 'milkar', meaning: 'on meeting' },
+            { word: 'अच्छा', roman: 'achha', meaning: 'good / nice' },
+          ],
+          explanation: '"Pranaam" is a warm, respectful greeting common across UP. "Milkar achha laga" (nice to meet you) is a friendly way to close a first exchange.',
+          culturalNote: 'In pilgrimage cities like Varanasi and Ayodhya, "Pranaam" or "Har Har Mahadev" are heard everywhere — a respectful nod goes a long way.',
+          practice: [
+            { id: 'g1q1', type: 'mcq', prompt: 'What does "swaagat" mean?', options: ['Goodbye', 'Welcome', 'Sorry', 'Price'], answer: 'Welcome' },
+            { id: 'g1q2', type: 'fill-blank', prompt: 'Fill: "Kahaan ____ aaye hain?" (from where have you come)', answer: 'se' },
+            { id: 'g1q3', type: 'listening', prompt: 'Type what you hear (Roman is fine).', answer: 'pranaam', audioText: 'प्रणाम' },
+            { id: 'g1q4', type: 'arrange', prompt: 'Arrange to mean "Nice to meet you."', options: ['Milkar', 'achha', 'laga'], answer: 'Milkar achha laga' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'auto',
+      name: 'Cycle Rickshaw',
+      icon: '🛺',
+      blurb: 'Ride the narrow lanes by cycle rickshaw.',
+      conversations: [
+        {
+          id: 'auto-1',
+          title: 'Taking a cycle rickshaw',
+          scenario: 'You want to reach the ghats through the old-city lanes.',
+          lines: [
+            { speaker: 'You', native: 'भैया, घाट तक ले चलोगे?', roman: 'Bhaiya, ghaat tak le chaloge?', english: 'Brother, will you take me to the ghat?',
+              translations: { en: 'Brother, will you take me to the ghat?', bn: 'দাদা, ঘাট পর্যন্ত নিয়ে যাবেন?' } },
+            { speaker: 'Rickshaw Puller', native: 'हाँ, डेढ़ सौ रुपये लगेंगे।', roman: 'Haan, dedh sau rupaye lagenge.', english: 'Yes, it will cost one hundred fifty rupees.',
+              translations: { en: 'Yes, it will cost one hundred fifty rupees.', bn: 'হ্যাঁ, দেড়শো টাকা লাগবে।' } },
+            { speaker: 'You', native: 'सौ में चलिए, गली पास ही है।', roman: 'Sau mein chaliye, gali paas hi hai.', english: 'Let’s do it for a hundred, the lane is nearby.',
+              translations: { en: 'Let us do it for a hundred, the lane is nearby.', bn: 'একশো টাকায় চলুন, গলি কাছেই।' } },
+            { speaker: 'Rickshaw Puller', native: 'चलो, बैठ जाइए।', roman: 'Chalo, baith jaaiye.', english: 'Alright, hop on.',
+              translations: { en: 'Alright, hop on.', bn: 'ঠিক আছে, উঠে বসুন।' } },
+          ],
+          words: [
+            { word: 'घाट', roman: 'ghaat', meaning: 'riverside steps (ghat)' },
+            { word: 'ले चलोगे', roman: 'le chaloge', meaning: 'will you take (me)' },
+            { word: 'डेढ़ सौ', roman: 'dedh sau', meaning: 'one hundred fifty' },
+            { word: 'गली', roman: 'gali', meaning: 'narrow lane' },
+            { word: 'पास', roman: 'paas', meaning: 'near / close' },
+            { word: 'बैठ जाइए', roman: 'baith jaaiye', meaning: 'please sit / hop on' },
+          ],
+          explanation: 'Cycle rickshaws are perfect for the tight lanes where autos can’t go. "Sau mein chaliye" (do it for a hundred) is a gentle way to settle the fare.',
+          culturalNote: 'Rickshaw pullers work hard in the heat — agreeing a fair price and rounding up a little is a kind gesture that’s always appreciated.',
+          practice: [
+            { id: 'a1q1', type: 'mcq', prompt: 'What does "ghaat" refer to?', options: ['A market', 'Riverside steps', 'A fort', 'A temple bell'], answer: 'Riverside steps' },
+            { id: 'a1q2', type: 'fill-blank', prompt: 'Fill: "Sau mein ____" (let’s do it for a hundred)', answer: 'chaliye' },
+            { id: 'a1q3', type: 'mcq', prompt: 'What does "gali" mean?', options: ['Highway', 'Narrow lane', 'Bridge', 'Station'], answer: 'Narrow lane' },
+            { id: 'a1q4', type: 'typing', prompt: 'Type "Alright, hop on." in Roman Hindi.', answer: 'chalo baith jaaiye', audioText: 'चलो, बैठ जाइए।' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'restaurant',
+      name: 'Restaurant',
+      icon: '🍽️',
+      blurb: 'Order UP street food and chaat like a regular.',
+      conversations: [
+        {
+          id: 'rest-1',
+          title: 'Ordering chaat',
+          scenario: 'You stop at a busy chaat stall near the market.',
+          lines: [
+            { speaker: 'You', native: 'एक प्लेट टिक्की चाट बना दीजिए।', roman: 'Ek plate tikki chaat bana dijiye.', english: 'Please make one plate of tikki chaat.',
+              translations: { en: 'Please make one plate of tikki chaat.', bn: 'এক প্লেট টিক্কি চাট বানিয়ে দিন।' } },
+            { speaker: 'Vendor', native: 'तीखी चटनी डालूँ या मीठी?', roman: 'Teekhi chutney daaloon ya meethi?', english: 'Shall I add spicy chutney or sweet?',
+              translations: { en: 'Shall I add spicy chutney or sweet?', bn: 'ঝাল চাটনি দেব নাকি মিষ্টি?' } },
+            { speaker: 'You', native: 'दोनों थोड़ी-थोड़ी। ज़्यादा तीखी नहीं।', roman: 'Dono thodi-thodi. Zyaada teekhi nahin.', english: 'A little of both. Not too spicy.',
+              translations: { en: 'A little of both. Not too spicy.', bn: 'দুটোই একটু একটু। বেশি ঝাল নয়।' } },
+            { speaker: 'Vendor', native: 'लीजिए, गरमागरम।', roman: 'Lijiye, garmaagaram.', english: 'Here you go, piping hot.',
+              translations: { en: 'Here you go, piping hot.', bn: 'নিন, গরম গরম।' } },
+          ],
+          words: [
+            { word: 'चाट', roman: 'chaat', meaning: 'savoury street snack' },
+            { word: 'बना दीजिए', roman: 'bana dijiye', meaning: 'please make' },
+            { word: 'चटनी', roman: 'chutney', meaning: 'chutney / relish' },
+            { word: 'मीठी', roman: 'meethi', meaning: 'sweet' },
+            { word: 'थोड़ी-थोड़ी', roman: 'thodi-thodi', meaning: 'a little of each' },
+            { word: 'गरमागरम', roman: 'garmaagaram', meaning: 'piping hot' },
+          ],
+          explanation: 'UP is famous for chaat. "Dono thodi-thodi" (a little of both) lets you balance the spicy and sweet chutneys to taste.',
+          culturalNote: 'Lucknow and Banaras chaat stalls each swear their style is best. Eating standing at the stall, plate in hand, is all part of the experience.',
+          practice: [
+            { id: 'r1q1', type: 'mcq', prompt: 'What does "meethi" mean?', options: ['Spicy', 'Sweet', 'Sour', 'Cold'], answer: 'Sweet' },
+            { id: 'r1q2', type: 'fill-blank', prompt: 'Fill: "Zyaada ____ nahin" (not too spicy)', answer: 'teekhi' },
+            { id: 'r1q3', type: 'arrange', prompt: 'Arrange: "Please make one plate of tikki chaat."', options: ['Ek', 'plate', 'tikki', 'chaat', 'bana dijiye'], answer: 'Ek plate tikki chaat bana dijiye' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'directions',
+      name: 'Directions',
+      icon: '🧭',
+      blurb: 'Find monuments and ghats through the lanes.',
+      conversations: [
+        {
+          id: 'dir-1',
+          title: 'Finding the monument',
+          scenario: 'You want to reach the Taj Mahal’s entrance gate.',
+          lines: [
+            { speaker: 'You', native: 'सुनिए, ताज महल का गेट किधर है?', roman: 'Suniye, Taj Mahal ka gate kidhar hai?', english: 'Listen, which way is the Taj Mahal gate?',
+              translations: { en: 'Listen, which way is the Taj Mahal gate?', bn: 'শুনুন, তাজমহলের গেট কোন দিকে?' } },
+            { speaker: 'Local', native: 'आगे जाकर बाएँ मुड़ जाइए।', roman: 'Aage jaakar baaye mud jaaiye.', english: 'Go ahead and turn to the left.',
+              translations: { en: 'Go ahead and turn to the left.', bn: 'সামনে গিয়ে বাঁদিকে ঘুরে যান।' } },
+            { speaker: 'You', native: 'पैदल कितनी देर लगेगी?', roman: 'Paidal kitni der lagegi?', english: 'How long will it take on foot?',
+              translations: { en: 'How long will it take on foot?', bn: 'হেঁটে কতক্ষণ লাগবে?' } },
+            { speaker: 'Local', native: 'बस सात-आठ मिनट।', roman: 'Bas saat-aath minute.', english: 'Just seven or eight minutes.',
+              translations: { en: 'Just seven or eight minutes.', bn: 'মাত্র সাত-আট মিনিট।' } },
+          ],
+          words: [
+            { word: 'किधर', roman: 'kidhar', meaning: 'which way' },
+            { word: 'आगे', roman: 'aage', meaning: 'ahead / forward' },
+            { word: 'बाएँ', roman: 'baaye', meaning: 'left (direction)' },
+            { word: 'दाएँ', roman: 'daaye', meaning: 'right (direction)' },
+            { word: 'पैदल', roman: 'paidal', meaning: 'on foot' },
+          ],
+          explanation: 'Use "Suniye" (listen) to politely get attention, and "kidhar hai?" (which way?) for directions. "Paidal kitni der?" asks how long a walk it is.',
+          practice: [
+            { id: 'd1q1', type: 'mcq', prompt: 'What does "baaye mud jaaiye" mean?', options: ['Turn right', 'Turn left', 'Go straight', 'Turn back'], answer: 'Turn left' },
+            { id: 'd1q2', type: 'mcq', prompt: '"Paidal kitni der lagegi?" asks…', options: ['How much money?', 'How long on foot?', 'Which gate?', 'What time is it?'], answer: 'How long on foot?' },
+            { id: 'd1q3', type: 'fill-blank', prompt: 'Fill: "Taj Mahal ka gate ____ hai?" (which way)', answer: 'kidhar' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'shopping',
+      name: 'Shopping & Market',
+      icon: '🛍️',
+      blurb: 'Shop for chikankari and crafts in the bazaar.',
+      conversations: [
+        {
+          id: 'shop-1',
+          title: 'Buying chikankari',
+          scenario: 'You admire a chikankari kurta in a Lucknow shop.',
+          lines: [
+            { speaker: 'You', native: 'यह चिकनकारी कुर्ता दिखाइए। दाम क्या है?', roman: 'Yeh chikankari kurta dikhaiye. Daam kya hai?', english: 'Show me this chikankari kurta. What’s the price?',
+              translations: { en: 'Show me this chikankari kurta. What is the price?', bn: 'এই চিকনকারি কুর্তাটা দেখান। দাম কত?' } },
+            { speaker: 'Seller', native: 'बारह सौ का है, असली हाथ का काम।', roman: 'Baarah sau ka hai, asli haath ka kaam.', english: 'It’s twelve hundred, genuine handwork.',
+              translations: { en: 'It is twelve hundred, genuine handwork.', bn: 'বারোশো টাকা, আসল হাতের কাজ।' } },
+            { speaker: 'You', native: 'थोड़ा कम लगाइए, आठ सौ ठीक रहेगा।', roman: 'Thoda kam lagaiye, aath sau theek rahega.', english: 'Bring it down a bit, eight hundred would be fair.',
+              translations: { en: 'Bring it down a bit, eight hundred would be fair.', bn: 'একটু কম রাখুন, আটশো ঠিক হবে।' } },
+            { speaker: 'Seller', native: 'एक हज़ार दे दीजिए, पक्का।', roman: 'Ek hazaar de dijiye, pakka.', english: 'Give a thousand, done deal.',
+              translations: { en: 'Give a thousand, done deal.', bn: 'এক হাজার দিন, পাকা।' } },
+          ],
+          words: [
+            { word: 'चिकनकारी', roman: 'chikankari', meaning: 'chikankari (Lucknow embroidery)' },
+            { word: 'दिखाइए', roman: 'dikhaiye', meaning: 'please show' },
+            { word: 'हाथ का काम', roman: 'haath ka kaam', meaning: 'handwork' },
+            { word: 'कम लगाइए', roman: 'kam lagaiye', meaning: 'reduce (the price)' },
+            { word: 'पक्का', roman: 'pakka', meaning: 'settled / for sure' },
+          ],
+          explanation: '"Dikhaiye" (please show) invites the seller to bring out an item. "Thoda kam lagaiye" (bring it down a bit) is a natural way to start haggling.',
+          culturalNote: 'Real hand-done chikankari costs more than machine copies. Feel the stitching and check both sides — fine, even work signals the genuine article.',
+          practice: [
+            { id: 's1q1', type: 'mcq', prompt: 'What is "chikankari"?', options: ['A sweet', 'Lucknow embroidery', 'A monument', 'A spice'], answer: 'Lucknow embroidery' },
+            { id: 's1q2', type: 'fill-blank', prompt: 'Fill: "Thoda ____ lagaiye" (bring the price down a bit)', answer: 'kam' },
+            { id: 's1q3', type: 'typing', prompt: 'Type "Please show." in Roman Hindi.', answer: 'dikhaiye', audioText: 'दिखाइए' },
+          ],
+        },
+      ],
+    },
+  ],
+};

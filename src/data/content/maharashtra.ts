@@ -1,0 +1,208 @@
+import type { DestinationLanguage } from '../types';
+
+// Marathi survival content for Mumbai / Maharashtra. Native-language
+// translations provided for English (en) and Hindi (hi) as representative
+// examples; the UI falls back to English when a translation is missing.
+
+export const maharashtraContent: DestinationLanguage = {
+  code: 'mr',
+  scriptClass: 'script-mr',
+  speechLang: 'mr-IN',
+  emergency: [
+    { english: 'I need help.', native: 'मला मदत हवी आहे.', roman: 'Mala madat havi aahe.' },
+    { english: 'Call the police.', native: 'पोलिसांना बोलवा.', roman: 'Polisanna bolva.' },
+    { english: 'I need a doctor.', native: 'मला डॉक्टर हवा आहे.', roman: 'Mala doctor hava aahe.' },
+    { english: 'I am lost.', native: 'मी रस्ता चुकलो आहे.', roman: 'Mi rasta chuklo aahe.' },
+    { english: 'Where is the hospital?', native: 'हॉस्पिटल कुठे आहे?', roman: 'Hospital kuthe aahe?' },
+    { english: 'Please help me.', native: 'कृपया मला मदत करा.', roman: 'Krupaya mala madat kara.' },
+    { english: "I don't understand.", native: 'मला समजत नाही.', roman: 'Mala samajat nahi.' },
+    { english: 'Please speak slowly.', native: 'कृपया हळू बोला.', roman: 'Krupaya halu bola.' },
+    { english: 'Call an ambulance.', native: 'रुग्णवाहिका बोलवा.', roman: 'Rugnavahika bolva.' },
+    { english: 'It is an emergency.', native: 'ही आणीबाणीची परिस्थिती आहे.', roman: 'Hi anibanichi paristhiti aahe.' },
+  ],
+  modules: [
+    {
+      id: 'greetings',
+      name: 'Greetings',
+      icon: '🙏',
+      blurb: 'Break the ice and be polite from the first word.',
+      conversations: [
+        {
+          id: 'greet-1',
+          title: 'Meeting someone',
+          scenario: 'You meet a shopkeeper for the first time.',
+          lines: [
+            { speaker: 'You', native: 'नमस्कार!', roman: 'Namaskar!', english: 'Hello!',
+              translations: { en: 'Hello!', hi: 'नमस्ते!' } },
+            { speaker: 'Local', native: 'नमस्कार, कसे आहात?', roman: 'Namaskar, kase aahat?', english: 'Hello, how are you?',
+              translations: { en: 'Hello, how are you?', hi: 'नमस्ते, आप कैसे हैं?' } },
+            { speaker: 'You', native: 'मी बरा आहे, धन्यवाद.', roman: 'Mi bara aahe, dhanyavaad.', english: 'I am fine, thank you.',
+              translations: { en: 'I am fine, thank you.', hi: 'मैं ठीक हूँ, धन्यवाद।' } },
+          ],
+          words: [
+            { word: 'नमस्कार', roman: 'namaskar', meaning: 'hello / greetings' },
+            { word: 'कसे', roman: 'kase', meaning: 'how' },
+            { word: 'आहात', roman: 'aahat', meaning: 'are (you, polite)' },
+            { word: 'बरा', roman: 'bara', meaning: 'fine / well' },
+            { word: 'धन्यवाद', roman: 'dhanyavaad', meaning: 'thank you' },
+          ],
+          explanation: '"Namaskar" is the all-purpose respectful greeting in Marathi. "Kase aahat?" (how are you, polite) instantly makes you sound warm and local.',
+          culturalNote: 'Adding "dada" (elder brother) or "tai" (elder sister) when addressing people is friendly and very well received in Maharashtra.',
+          practice: [
+            { id: 'g1q1', type: 'mcq', prompt: 'How do you say "thank you" in Marathi?', options: ['Namaskar', 'Dhanyavaad', 'Kase', 'Bara'], answer: 'Dhanyavaad' },
+            { id: 'g1q2', type: 'fill-blank', prompt: 'Fill: "Mi ____ aahe" (I am fine)', answer: 'bara' },
+            { id: 'g1q3', type: 'listening', prompt: 'Type what you hear (Roman is fine).', answer: 'namaskar', audioText: 'नमस्कार' },
+            { id: 'g1q4', type: 'arrange', prompt: 'Arrange to mean "I am fine, thank you."', options: ['Mi', 'bara', 'aahe', 'dhanyavaad'], answer: 'Mi bara aahe dhanyavaad' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'auto',
+      name: 'Auto Rickshaw',
+      icon: '🛺',
+      blurb: 'Get where you need to go without overpaying.',
+      conversations: [
+        {
+          id: 'auto-1',
+          title: 'Hailing an auto',
+          scenario: 'You want to go to the railway station and agree a fair price.',
+          lines: [
+            { speaker: 'You', native: 'दादा, स्टेशनला जाल का?', roman: 'Dada, stationla jaal ka?', english: 'Brother, will you go to the station?',
+              translations: { en: 'Brother, will you go to the station?', hi: 'भैया, स्टेशन चलोगे?' } },
+            { speaker: 'Auto Driver', native: 'हो, मीटरने येईल.', roman: 'Ho, meterne yeil.', english: 'Yes, it will be by the meter.',
+              translations: { en: 'Yes, it will be by the meter.', hi: 'हाँ, मीटर से होगा।' } },
+            { speaker: 'You', native: 'ठीक आहे, मीटरनेच चला.', roman: 'Thik aahe, meternech chala.', english: 'Okay, go by the meter only.',
+              translations: { en: 'Okay, go by the meter only.', hi: 'ठीक है, मीटर से ही चलिए।' } },
+            { speaker: 'Auto Driver', native: 'बसा, निघूया.', roman: 'Basa, nighuya.', english: 'Sit, let’s go.',
+              translations: { en: 'Sit, let us go.', hi: 'बैठिए, चलते हैं।' } },
+          ],
+          words: [
+            { word: 'दादा', roman: 'dada', meaning: 'elder brother (friendly address)' },
+            { word: 'जाल का', roman: 'jaal ka', meaning: 'will you go' },
+            { word: 'मीटर', roman: 'meter', meaning: 'meter' },
+            { word: 'चला', roman: 'chala', meaning: 'go / drive (polite)' },
+            { word: 'बसा', roman: 'basa', meaning: 'please sit' },
+          ],
+          explanation: 'Autos in Mumbai and Pune run reliably on the meter. "Meternech chala" politely insists on the meter — your best defence against overcharging.',
+          culturalNote: 'Mumbai autos usually stick to the meter and refuse to shortchange you. They do not ply inside the island city south of Bandra — use taxis there.',
+          practice: [
+            { id: 'a1q1', type: 'mcq', prompt: 'What does "meternech chala" mean?', options: ['Go faster', 'Go by the meter only', 'Turn right', 'Stop here'], answer: 'Go by the meter only' },
+            { id: 'a1q2', type: 'fill-blank', prompt: 'Fill: "Dada, stationla ____ ka?" (will you go)', answer: 'jaal' },
+            { id: 'a1q3', type: 'mcq', prompt: 'How do you address the driver in a friendly way?', options: ['Saheb', 'Dada', 'Guruji', 'Doctor'], answer: 'Dada' },
+            { id: 'a1q4', type: 'typing', prompt: 'Type "Sit, let’s go." in Roman Marathi.', answer: 'basa nighuya', audioText: 'बसा, निघूया.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'restaurant',
+      name: 'Restaurant',
+      icon: '🍽️',
+      blurb: 'Order food and pay with confidence.',
+      conversations: [
+        {
+          id: 'rest-1',
+          title: 'Ordering vada pav',
+          scenario: 'You stop at a roadside stall for Mumbai’s favourite snack.',
+          lines: [
+            { speaker: 'You', native: 'दादा, दोन वडा पाव द्या.', roman: 'Dada, don vada pav dya.', english: 'Brother, give two vada pav.',
+              translations: { en: 'Brother, give two vada pav.', hi: 'भैया, दो वड़ा पाव दीजिए।' } },
+            { speaker: 'Vendor', native: 'तिखट चटणी हवी का?', roman: 'Tikhat chatni havi ka?', english: 'Do you want spicy chutney?',
+              translations: { en: 'Do you want spicy chutney?', hi: 'तीखी चटनी चाहिए?' } },
+            { speaker: 'You', native: 'थोडी कमी तिखट द्या.', roman: 'Thodi kami tikhat dya.', english: 'Please make it a little less spicy.',
+              translations: { en: 'Please make it a little less spicy.', hi: 'थोड़ी कम तीखी दीजिए।' } },
+            { speaker: 'Vendor', native: 'बरं, हे घ्या.', roman: 'Baran, he ghya.', english: 'Okay, here you go.',
+              translations: { en: 'Okay, here you go.', hi: 'ठीक है, यह लीजिए।' } },
+          ],
+          words: [
+            { word: 'दोन', roman: 'don', meaning: 'two' },
+            { word: 'द्या', roman: 'dya', meaning: 'please give' },
+            { word: 'तिखट', roman: 'tikhat', meaning: 'spicy / hot' },
+            { word: 'कमी', roman: 'kami', meaning: 'less' },
+            { word: 'घ्या', roman: 'ghya', meaning: 'please take' },
+          ],
+          explanation: '"Dya" is the polite way to ask for something and "ghya" means "please take". "Thodi kami tikhat" is a lifesaver if you can’t handle Mumbai’s spice.',
+          culturalNote: 'Vada pav is Mumbai’s beloved street snack. Eating it standing at the stall with a cutting chai is the authentic experience.',
+          practice: [
+            { id: 'r1q1', type: 'mcq', prompt: 'What does "tikhat" mean?', options: ['Sweet', 'Spicy', 'Bread', 'Two'], answer: 'Spicy' },
+            { id: 'r1q2', type: 'fill-blank', prompt: 'Fill: "Thodi kami ____ dya" (a little less spicy)', answer: 'tikhat' },
+            { id: 'r1q3', type: 'arrange', prompt: 'Arrange: "Give two vada pav."', options: ['Don', 'vada', 'pav', 'dya'], answer: 'Don vada pav dya' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'directions',
+      name: 'Directions',
+      icon: '🧭',
+      blurb: 'Ask the way and understand the answer.',
+      conversations: [
+        {
+          id: 'dir-1',
+          title: 'Finding the local train',
+          scenario: 'You are looking for the local train station.',
+          lines: [
+            { speaker: 'You', native: 'माफ करा, स्टेशन कुठे आहे?', roman: 'Maaf kara, station kuthe aahe?', english: 'Excuse me, where is the station?',
+              translations: { en: 'Excuse me, where is the station?', hi: 'माफ़ कीजिए, स्टेशन कहाँ है?' } },
+            { speaker: 'Local', native: 'सरळ जा, मग उजवीकडे वळा.', roman: 'Saral ja, mag ujvikade vala.', english: 'Go straight, then turn right.',
+              translations: { en: 'Go straight, then turn right.', hi: 'सीधे जाइए, फिर दाएँ मुड़िए।' } },
+            { speaker: 'You', native: 'इथून किती लांब आहे?', roman: 'Ithun kiti lamb aahe?', english: 'How far is it from here?',
+              translations: { en: 'How far is it from here?', hi: 'यहाँ से कितनी दूर है?' } },
+            { speaker: 'Local', native: 'जवळच आहे, पाच मिनिटं.', roman: 'Javalach aahe, paach minitan.', english: 'It’s nearby, five minutes.',
+              translations: { en: 'It is nearby, five minutes.', hi: 'पास ही है, पाँच मिनट।' } },
+          ],
+          words: [
+            { word: 'कुठे', roman: 'kuthe', meaning: 'where' },
+            { word: 'सरळ', roman: 'saral', meaning: 'straight' },
+            { word: 'उजवीकडे', roman: 'ujvikade', meaning: 'to the right' },
+            { word: 'डावीकडे', roman: 'davikade', meaning: 'to the left' },
+            { word: 'लांब', roman: 'lamb', meaning: 'far' },
+          ],
+          explanation: 'Start with "Maaf kara" (excuse me) to get attention politely. Learn saral / ujvikade / davikade — straight / right / left — and you can follow most directions.',
+          practice: [
+            { id: 'd1q1', type: 'mcq', prompt: 'What does "ujvikade" mean?', options: ['To the left', 'To the right', 'Straight', 'Back'], answer: 'To the right' },
+            { id: 'd1q2', type: 'mcq', prompt: '"Kiti lamb aahe?" asks…', options: ['What time?', 'How far?', 'How much?', 'Which way?'], answer: 'How far?' },
+            { id: 'd1q3', type: 'fill-blank', prompt: 'Fill: "____ ja" (go straight)', answer: 'saral' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'shopping',
+      name: 'Shopping & Market',
+      icon: '🛍️',
+      blurb: 'Bargain in the bazaar like a local.',
+      conversations: [
+        {
+          id: 'shop-1',
+          title: 'Bargaining',
+          scenario: 'You like a kurta at a market stall.',
+          lines: [
+            { speaker: 'You', native: 'याची किंमत किती?', roman: 'Yachi kimmat kiti?', english: 'What is the price of this?',
+              translations: { en: 'What is the price of this?', hi: 'इसकी कीमत कितनी है?' } },
+            { speaker: 'Seller', native: 'सातशे रुपये.', roman: 'Satshe rupaye.', english: 'Seven hundred rupees.',
+              translations: { en: 'Seven hundred rupees.', hi: 'सात सौ रुपये।' } },
+            { speaker: 'You', native: 'थोडं कमी करा. पाचशेला द्या.', roman: 'Thoda kami kara. Pachshela dya.', english: 'Lower it a bit. Give it for five hundred.',
+              translations: { en: 'Lower it a little. Give it for five hundred.', hi: 'थोड़ा कम कीजिए। पाँच सौ में दीजिए।' } },
+            { speaker: 'Seller', native: 'सहाशे, शेवटची किंमत.', roman: 'Sahashe, shevatchi kimmat.', english: 'Six hundred, final price.',
+              translations: { en: 'Six hundred, final price.', hi: 'छह सौ, आख़िरी दाम।' } },
+          ],
+          words: [
+            { word: 'किंमत', roman: 'kimmat', meaning: 'price' },
+            { word: 'किती', roman: 'kiti', meaning: 'how much / how many' },
+            { word: 'कमी करा', roman: 'kami kara', meaning: 'lower it / reduce' },
+            { word: 'शेवटची', roman: 'shevatchi', meaning: 'final / last' },
+          ],
+          explanation: '"Yachi kimmat kiti?" is your all-purpose price question. "Thoda kami kara" (make it a bit less) opens a friendly negotiation.',
+          culturalNote: 'At markets like Colaba Causeway, bargaining is expected. In malls and fixed-price shops, don’t haggle.',
+          practice: [
+            { id: 's1q1', type: 'mcq', prompt: '"Yachi kimmat kiti?" means…', options: ['Where is this?', 'What is the price?', 'Is this new?', 'How many?'], answer: 'What is the price?' },
+            { id: 's1q2', type: 'fill-blank', prompt: 'Fill: "Thoda ____ kara" (please lower it)', answer: 'kami' },
+            { id: 's1q3', type: 'typing', prompt: 'Type "What is the price of this?" in Roman Marathi.', answer: 'yachi kimmat kiti', audioText: 'याची किंमत किती?' },
+          ],
+        },
+      ],
+    },
+  ],
+};
